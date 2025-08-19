@@ -8,7 +8,7 @@
 % % 전체 길이 = ADC Sample * frame * noofchirploop per frame
 
 %%
-function [retVal] = readDCA1000(fileName, numADCSamples, numADCBits, numRX, isReal)
+function [retVal] = readDCA1000(fileName, numADCSamples, numADCBits, numRX, isReal)%输入变量（二进制文件名称，ADC采样数，ADC位数，接收天线数，是否是实数）
 
     %% global variables
     numLanes = 2; % do not change. number of lanes is always 2
@@ -50,7 +50,7 @@ function [retVal] = readDCA1000(fileName, numADCSamples, numADCBits, numRX, isRe
         LVDS = LVDS.';
     end
     %organize data per RX
-    adcData = zeros(numRX,numChirps*numADCSamples);
+    adcData = zeros(numRX,numChirps*numADCSamples);%输出复数矩阵
     for row = 1:numRX
         for i = 1: numChirps
             adcData(row, (i-1)*numADCSamples+1:i*numADCSamples) = LVDS(i, (row-1)*numADCSamples+1:row*numADCSamples);
@@ -58,4 +58,5 @@ function [retVal] = readDCA1000(fileName, numADCSamples, numADCBits, numRX, isRe
     end
     % return receiver data
     retVal = adcData;
+
 end
